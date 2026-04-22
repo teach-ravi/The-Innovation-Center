@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Innovation Center | Robotics, AI & STEM Education | Ravi Kumar</title>
+<meta name="description" content="The Innovation Center by Ravi Kumar – India's premium Robotics, AI & STEM Education provider. Setup Labs, Coding Classes, Innovation Workshops for schools and students."/>
+<meta name="keywords" content="Robotics lab setup, STEM education India, AI coding classes, Innovation center, Ravi Kumar, STEM lab school"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+:root {
+  --navy: #020818;
+  --navy2: #040d24;
+  --navy3: #071035;
+  --blue-mid: #0a1a4a;
+  --blue-light: #0d2260;
+  --gold: #c9a227;
+  --gold2: #e8b84b;
+  --gold3: #ffd166;
+  --gold-glow: rgba(201,162,39,0.3);
+  --gold-dim: rgba(201,162,39,0.1);
+  --cyan: #00d4ff;
+  --cyan-dim: rgba(0,212,255,0.15);
+  --white: #f0f4ff;
+  --text-muted: #7a8ab0;
+  --glass: rgba(10,26,74,0.5);
+  --glass2: rgba(4,13,36,0.7);
+  --border-gold: rgba(201,162,39,0.25);
+  --border-blue: rgba(0,212,255,0.15);
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Exo 2', sans-serif;
+  --font-ui: 'Rajdhani', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ─── GRID BACKGROUND ─── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ─── NAVBAR ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 2rem;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(2,8,24,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-gold);
+  transition:all .3s ease;
+}
+nav.scrolled{
+  background:rgba(2,8,24,0.97);
+  box-shadow:0 4px 40px rgba(201,162,39,0.12);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+}
+.nav-logo-icon{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;color:var(--navy);
+  box-shadow:0 0 20px var(--gold-glow);
+  flex-shrink:0;
+}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.1}
+.nav-logo-text span:first-child{
+  font-family:var(--font-display);font-size:.75rem;font-weight:700;
+  color:var(--gold2);letter-spacing:.15em;text-transform:uppercase;
+}
+.nav-logo-text span:last-child{
+  font-family:var(--font-ui);font-size:.65rem;
+  color:var(--text-muted);letter-spacing:.2em;text-transform:uppercase;
+}
+.nav-links{
+  display:flex;align-items:center;gap:.25rem;
+  list-style:none;
+}
+.nav-links a{
+  font-family:var(--font-ui);font-size:.85rem;font-weight:600;
+  color:var(--text-muted);text-decoration:none;
+  padding:.5rem .9rem;border-radius:6px;
+  transition:all .2s;letter-spacing:.05em;text-transform:uppercase;
+}
+.nav-links a:hover,.nav-links a.active{
+  color:var(--gold2);
+  background:var(--gold-dim);
+}
+.nav-cta{
+  background:linear-gradient(135deg,var(--gold),var(--gold2)) !important;
+  color:var(--navy) !important;
+  font-weight:700 !important;
+  padding:.5rem 1.2rem !important;
+  border-radius:6px !important;
+}
+.nav-cta:hover{
+  background:var(--gold-dim) !important;
+  color:var(--gold2) !important;
+  box-shadow:0 0 20px var(--gold-glow) !important;
+}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  background:none;border:none;padding:.5rem;
+}
+.hamburger span{
+  display:block;width:24px;height:2px;
+  background:var(--gold2);border-radius:2px;
+  transition:all .3s;
+}
+.mobile-menu{
+  display:none;position:fixed;
+  top:72px;left:0;right:0;
+  background:rgba(2,8,24,0.98);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-gold);
+  padding:1rem 2rem 1.5rem;
+  z-index:999;
+  flex-direction:column;gap:.25rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--font-ui);font-size:1rem;font-weight:600;
+  color:var(--text-muted);text-decoration:none;
+  padding:.75rem 1rem;border-radius:6px;
+  border-left:2px solid transparent;
+  transition:all .2s;letter-spacing:.05em;text-transform:uppercase;
+}
+.mobile-menu a:hover{color:var(--gold2);border-color:var(--gold);background:var(--gold-dim)}
+
+/* ─── SECTION COMMONS ─── */
+section{position:relative;z-index:1}
+.section-pad{padding:100px 0}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.section-label{
+  font-family:var(--font-display);font-size:.65rem;font-weight:600;
+  color:var(--gold);letter-spacing:.3em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;
+}
+.section-label::before,.section-label::after{
+  content:'';display:block;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);flex:1;
+}
+.section-label::before{background:linear-gradient(270deg,var(--gold),transparent)}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:700;line-height:1.15;
+  background:linear-gradient(135deg,var(--white) 40%,var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:1.25rem;
+}
+.section-subtitle{
+  font-size:1.05rem;color:var(--text-muted);line-height:1.7;
+  max-width:640px;
+}
+
+/* ─── BUTTONS ─── */
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-ui);font-size:.9rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.85rem 2rem;border-radius:8px;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:all .3s ease;position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.btn:hover::after{opacity:1}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--navy);
+  box-shadow:0 4px 24px var(--gold-glow);
+}
+.btn-gold:hover{box-shadow:0 6px 40px rgba(201,162,39,.5);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;
+  color:var(--gold2);
+  border:1.5px solid var(--gold);
+  box-shadow:0 0 15px var(--gold-dim), inset 0 0 15px var(--gold-dim);
+}
+.btn-outline:hover{
+  background:var(--gold-dim);
+  box-shadow:0 0 30px var(--gold-glow), inset 0 0 20px var(--gold-dim);
+  transform:translateY(-2px);
+}
+.btn-cyan{
+  background:linear-gradient(135deg,rgba(0,212,255,.15),rgba(0,212,255,.05));
+  color:var(--cyan);
+  border:1.5px solid rgba(0,212,255,.3);
+}
+.btn-cyan:hover{background:rgba(0,212,255,.2);box-shadow:0 0 30px rgba(0,212,255,.25)}
+
+/* ─── GLOW EFFECTS ─── */
+.glow-gold{text-shadow:0 0 30px var(--gold),0 0 60px var(--gold-glow)}
+.glow-cyan{text-shadow:0 0 20px var(--cyan),0 0 40px rgba(0,212,255,.5)}
+
+/* ─── HERO ─── */
+#home{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding-top:72px;
+  overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(13,34,96,.6) 0%, var(--navy) 60%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  padding:3rem 0;
+}
+.hero-eyebrow{
+  font-family:var(--font-display);font-size:.65rem;
+  color:var(--cyan);letter-spacing:.3em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;
+}
+.hero-eyebrow::after{
+  content:'';display:block;width:60px;height:1px;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);
+}
+.hero-h1{
+  font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3.4rem);
+  font-weight:900;line-height:1.1;margin-bottom:1.25rem;
+}
+.hero-h1 .line-gold{
+  background:linear-gradient(90deg,var(--gold),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  display:block;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--text-muted);line-height:1.75;
+  max-width:520px;margin-bottom:2.5rem;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;
+  border-top:1px solid var(--border-gold);
+}
+.hero-stat-num{
+  font-family:var(--font-display);font-size:1.8rem;font-weight:700;
+  color:var(--gold2);
+}
+.hero-stat-label{
+  font-family:var(--font-ui);font-size:.75rem;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;
+}
+
+/* ROBOT VISUAL */
+.hero-visual{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.robot-container{
+  position:relative;width:420px;height:420px;
+  display:flex;align-items:center;justify-content:center;
+}
+.orbit-ring{
+  position:absolute;border-radius:50%;border:1px solid;
+  animation:orbit-spin 12s linear infinite;
+}
+.orbit-ring:nth-child(1){
+  width:340px;height:340px;
+  border-color:rgba(201,162,39,.2);
+  animation-duration:12s;
+}
+.orbit-ring:nth-child(2){
+  width:280px;height:280px;
+  border-color:rgba(0,212,255,.15);
+  animation-duration:8s;animation-direction:reverse;
+}
+.orbit-ring:nth-child(3){
+  width:220px;height:220px;
+  border-color:rgba(201,162,39,.1);
+  animation-duration:6s;
+}
+.orbit-dot{
+  position:absolute;top:50%;left:0;
+  transform:translateY(-50%);
+  width:8px;height:8px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+  margin-left:-4px;
+}
+.orbit-ring:nth-child(2) .orbit-dot{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+
+.robot-core{
+  width:160px;height:160px;position:relative;z-index:2;
+  background:linear-gradient(135deg,var(--navy2),var(--blue-mid));
+  border:2px solid var(--border-gold);
+  border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:
+    0 0 40px var(--gold-glow),
+    0 0 80px rgba(201,162,39,.1),
+    inset 0 0 30px rgba(201,162,39,.05);
+  animation:robot-float 4s ease-in-out infinite;
+}
+.robot-face{font-size:5rem;animation:robot-glow 3s ease-in-out infinite}
+.circuit-lines{
+  position:absolute;inset:0;overflow:hidden;border-radius:20px;
+  pointer-events:none;
+}
+.circuit-lines svg{width:100%;height:100%;opacity:.3}
+
+.hex-badge{
+  position:absolute;
+  background:linear-gradient(135deg,var(--navy2),var(--blue-mid));
+  border:1px solid var(--border-gold);
+  border-radius:12px;
+  padding:.6rem .9rem;
+  font-family:var(--font-ui);
+  backdrop-filter:blur(10px);
+  animation:badge-float 3s ease-in-out infinite;
+  white-space:nowrap;
+}
+.hex-badge .badge-icon{color:var(--gold);font-size:1rem;margin-right:.4rem}
+.hex-badge .badge-text{font-size:.75rem;color:var(--white);font-weight:600;letter-spacing:.05em}
+.hex-badge:nth-child(5){top:20px;right:10px;animation-delay:0s}
+.hex-badge:nth-child(6){bottom:30px;left:-10px;animation-delay:1s}
+.hex-badge:nth-child(7){bottom:20px;right:-5px;animation-delay:2s}
+.hex-badge:nth-child(8){top:40px;left:0px;animation-delay:.5s}
+
+@keyframes orbit-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes robot-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes robot-glow{0%,100%{filter:drop-shadow(0 0 8px var(--gold))}50%{filter:drop-shadow(0 0 20px var(--cyan))}}
+@keyframes badge-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ─── MARQUEE ─── */
+.marquee-section{
+  background:linear-gradient(90deg,var(--navy),var(--navy3),var(--navy));
+  border-top:1px solid var(--border-gold);
+  border-bottom:1px solid var(--border-gold);
+  padding:1rem 0;overflow:hidden;
+}
+.marquee-track{
+  display:flex;gap:3rem;animation:marquee-scroll 30s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  font-family:var(--font-display);font-size:.7rem;font-weight:600;
+  color:var(--text-muted);letter-spacing:.2em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.75rem;white-space:nowrap;
+}
+.marquee-item i{color:var(--gold);font-size:.9rem}
+@keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── ABOUT ─── */
+#about{background:radial-gradient(ellipse 60% 50% at 0% 50%,rgba(10,26,74,.4) 0%,transparent 60%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.founder-frame{
+  position:relative;
+  display:flex;justify-content:center;
+}
+.founder-img-wrap{
+  width:320px;height:380px;
+  background:linear-gradient(135deg,var(--blue-mid),var(--navy3));
+  border:2px solid var(--border-gold);
+  border-radius:20px;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 60px var(--gold-glow);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1rem;
+}
+.founder-avatar{
+  width:120px;height:120px;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;color:var(--navy);
+  border:4px solid rgba(255,255,255,.2);
+  box-shadow:0 0 30px var(--gold-glow);
+}
+.founder-name-card{text-align:center}
+.founder-name-card h3{
+  font-family:var(--font-display);font-size:1.1rem;
+  color:var(--gold2);font-weight:700;
+}
+.founder-name-card p{
+  font-family:var(--font-ui);font-size:.8rem;
+  color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;
+}
+.frame-corner{
+  position:absolute;width:20px;height:20px;border-color:var(--gold);border-style:solid;
+}
+.frame-corner.tl{top:10px;left:10px;border-width:2px 0 0 2px}
+.frame-corner.tr{top:10px;right:10px;border-width:2px 2px 0 0}
+.frame-corner.bl{bottom:10px;left:10px;border-width:0 0 2px 2px}
+.frame-corner.br{bottom:10px;right:10px;border-width:0 2px 2px 0}
+
+.about-float-badge{
+  position:absolute;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--navy);
+  padding:.6rem 1rem;
+  border-radius:10px;
+  font-family:var(--font-display);font-size:.6rem;font-weight:700;
+  letter-spacing:.1em;text-align:center;line-height:1.3;
+}
+.about-float-badge.top-right{top:-15px;right:-15px}
+.about-float-badge.bottom-left{bottom:-10px;left:-10px}
+.about-float-badge span{display:block;font-size:1.2rem;font-weight:900}
+
+.milestones{display:flex;flex-direction:column;gap:1rem;margin-top:2.5rem}
+.milestone{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.25rem;
+  background:var(--glass);
+  border:1px solid var(--border-gold);
+  border-radius:10px;
+  backdrop-filter:blur(10px);
+  transition:all .3s;
+}
+.milestone:hover{border-color:var(--gold);box-shadow:0 0 20px var(--gold-dim)}
+.milestone-icon{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,var(--gold-dim),rgba(201,162,39,.2));
+  border:1px solid var(--border-gold);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold2);font-size:1.1rem;flex-shrink:0;
+}
+.milestone-text h4{
+  font-family:var(--font-ui);font-size:.95rem;font-weight:700;
+  color:var(--white);margin-bottom:.2rem;
+}
+.milestone-text p{font-size:.8rem;color:var(--text-muted)}
+
+/* ─── SERVICES ─── */
+#services{background:radial-gradient(ellipse 80% 50% at 100% 50%,rgba(10,26,74,.3) 0%,transparent 60%)}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.service-card{
+  background:var(--glass);
+  border:1px solid var(--border-gold);
+  border-radius:16px;
+  padding:2rem;
+  backdrop-filter:blur(15px);
+  transition:all .35s ease;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold-dim),transparent);
+  opacity:0;transition:opacity .35s;
+  border-radius:16px;
+}
+.service-card:hover::before{opacity:1}
+.service-card:hover{
+  border-color:var(--gold);
+  transform:translateY(-6px);
+  box-shadow:0 16px 48px var(--gold-glow);
+}
+.service-icon{
+  width:56px;height:56px;
+  background:linear-gradient(135deg,var(--gold-dim),rgba(201,162,39,.2));
+  border:1px solid var(--border-gold);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;color:var(--gold2);
+  margin-bottom:1.25rem;
+  transition:all .35s;
+}
+.service-card:hover .service-icon{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--navy);
+  box-shadow:0 0 20px var(--gold-glow);
+}
+.service-card h3{
+  font-family:var(--font-ui);font-size:1.05rem;font-weight:700;
+  color:var(--white);margin-bottom:.75rem;
+}
+.service-card p{font-size:.85rem;color:var(--text-muted);line-height:1.65}
+.service-tag{
+  display:inline-block;margin-top:1rem;
+  padding:.25rem .75rem;
+  background:var(--gold-dim);
+  border:1px solid var(--border-gold);
+  border-radius:100px;
+  font-family:var(--font-ui);font-size:.7rem;
+  color:var(--gold2);letter-spacing:.05em;
+}
+
+/* ─── WHY US ─── */
+#why-us{background:var(--navy2)}
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.why-card{
+  padding:2rem 1.5rem;
+  background:linear-gradient(135deg,rgba(10,26,74,.4),rgba(4,13,36,.6));
+  border:1px solid var(--border-blue);
+  border-radius:16px;
+  text-align:center;
+  transition:all .35s;
+  position:relative;overflow:hidden;
+}
+.why-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform .35s;
+}
+.why-card:hover::after{transform:scaleX(1)}
+.why-card:hover{border-color:var(--gold);box-shadow:0 0 30px var(--gold-dim)}
+.why-icon{
+  font-size:2.5rem;color:var(--gold);margin-bottom:1rem;
+  display:block;
+  filter:drop-shadow(0 0 8px var(--gold-glow));
+}
+.why-card h3{
+  font-family:var(--font-ui);font-size:1rem;font-weight:700;
+  color:var(--white);margin-bottom:.75rem;
+}
+.why-card p{font-size:.85rem;color:var(--text-muted);line-height:1.6}
+
+/* ─── GALLERY ─── */
+#gallery{background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(13,34,96,.3) 0%,var(--navy) 60%)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto;
+  gap:1rem;margin-top:3rem;
+}
+.gallery-item{
+  border-radius:12px;overflow:hidden;
+  position:relative;cursor:pointer;
+  border:1px solid var(--border-gold);
+}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item.wide{grid-column:span 2}
+.gallery-thumb{
+  width:100%;height:100%;min-height:200px;
+  background:linear-gradient(135deg,var(--blue-mid),var(--navy3));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.75rem;
+  transition:transform .35s;
+}
+.gallery-item:hover .gallery-thumb{transform:scale(1.04)}
+.gallery-thumb i{font-size:3rem;color:var(--gold);opacity:.6}
+.gallery-thumb span{
+  font-family:var(--font-ui);font-size:.85rem;color:var(--text-muted);
+  text-align:center;padding:0 1rem;
+}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(2,8,24,.95),transparent 50%);
+  opacity:0;transition:opacity .35s;
+  display:flex;align-items:flex-end;padding:1rem;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay p{
+  font-family:var(--font-ui);font-size:.85rem;
+  color:var(--gold2);font-weight:600;
+}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{background:var(--navy2)}
+.testimonials-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.testi-card{
+  background:var(--glass);
+  border:1px solid var(--border-gold);
+  border-radius:16px;
+  padding:2rem;
+  backdrop-filter:blur(15px);
+  transition:all .3s;
+  position:relative;
+}
+.testi-card:hover{border-color:var(--gold);box-shadow:0 8px 32px var(--gold-dim)}
+.testi-quote{
+  font-size:2.5rem;color:var(--gold);
+  line-height:1;margin-bottom:1rem;opacity:.5;
+  font-family:Georgia,serif;
+}
+.testi-text{
+  font-size:.9rem;color:var(--text-muted);line-height:1.7;
+  margin-bottom:1.5rem;
+}
+.testi-author{display:flex;align-items:center;gap:.75rem}
+.testi-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:.8rem;font-weight:700;
+  color:var(--navy);flex-shrink:0;
+}
+.testi-info h4{
+  font-family:var(--font-ui);font-size:.9rem;font-weight:700;color:var(--white);
+}
+.testi-info p{font-size:.75rem;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.stars{color:var(--gold);font-size:.8rem;margin-bottom:.5rem}
+
+/* ─── BLOG ─── */
+#blog{background:var(--navy)}
+.blog-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.blog-card{
+  background:var(--glass);
+  border:1px solid var(--border-gold);
+  border-radius:16px;overflow:hidden;
+  transition:all .3s;
+  cursor:pointer;
+}
+.blog-card:hover{border-color:var(--gold);box-shadow:0 8px 32px var(--gold-dim);transform:translateY(-4px)}
+.blog-thumb{
+  height:180px;
+  background:linear-gradient(135deg,var(--blue-mid),var(--navy3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;border-bottom:1px solid var(--border-gold);
+}
+.blog-body{padding:1.5rem}
+.blog-tag{
+  display:inline-block;margin-bottom:.75rem;
+  padding:.2rem .7rem;background:var(--gold-dim);
+  border:1px solid var(--border-gold);border-radius:100px;
+  font-family:var(--font-ui);font-size:.7rem;color:var(--gold2);letter-spacing:.05em;
+}
+.blog-card h3{
+  font-family:var(--font-ui);font-size:1rem;font-weight:700;
+  color:var(--white);margin-bottom:.5rem;line-height:1.4;
+}
+.blog-card p{font-size:.82rem;color:var(--text-muted);line-height:1.6}
+.blog-meta{
+  display:flex;align-items:center;gap:1rem;margin-top:1rem;
+  font-size:.75rem;color:var(--text-muted);
+}
+.blog-meta i{color:var(--gold)}
+
+/* ─── CONTACT ─── */
+#contact{background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(10,26,74,.4) 0%,var(--navy2) 60%)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem}
+.contact-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.25rem;
+  background:var(--glass);
+  border:1px solid var(--border-gold);
+  border-radius:12px;
+  backdrop-filter:blur(10px);
+  transition:all .3s;
+}
+.contact-item:hover{border-color:var(--gold);box-shadow:0 0 20px var(--gold-dim)}
+.contact-item-icon{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--gold-dim),rgba(201,162,39,.2));
+  border:1px solid var(--border-gold);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold2);font-size:1.1rem;flex-shrink:0;
+}
+.contact-item-text h4{
+  font-family:var(--font-ui);font-size:.85rem;font-weight:700;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem;
+}
+.contact-item-text p,.contact-item-text a{
+  font-size:.95rem;color:var(--white);text-decoration:none;transition:color .2s;
+}
+.contact-item-text a:hover{color:var(--gold2)}
+.social-links{display:flex;gap:.75rem;margin-top:.5rem}
+.social-link{
+  width:40px;height:40px;
+  background:var(--glass);
+  border:1px solid var(--border-gold);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);font-size:1rem;text-decoration:none;
+  transition:all .3s;
+}
+.social-link:hover{background:var(--gold-dim);color:var(--gold2);border-color:var(--gold)}
+
+.contact-form{
+  background:var(--glass);
+  border:1px solid var(--border-gold);
+  border-radius:20px;
+  padding:2.5rem;
+  backdrop-filter:blur(20px);
+}
+.contact-form h3{
+  font-family:var(--font-display);font-size:1.2rem;
+  color:var(--gold2);margin-bottom:1.75rem;font-weight:700;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1rem}
+.form-group label{
+  display:block;
+  font-family:var(--font-ui);font-size:.8rem;font-weight:600;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:.5rem;
+}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;padding:.85rem 1rem;
+  background:rgba(10,26,74,.5);
+  border:1px solid var(--border-gold);
+  border-radius:8px;
+  color:var(--white);
+  font-family:var(--font-body);font-size:.9rem;
+  outline:none;transition:all .3s;
+  -webkit-appearance:none;
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(122,138,176,.5)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+  border-color:var(--gold);
+  background:rgba(10,26,74,.7);
+  box-shadow:0 0 20px var(--gold-dim);
+}
+.form-group textarea{min-height:120px;resize:vertical}
+.form-group select option{background:var(--navy2);color:var(--white)}
+.form-submit{width:100%;font-size:1rem;padding:1rem;margin-top:.5rem;justify-content:center}
+
+/* ─── MAP PLACEHOLDER ─── */
+.map-placeholder{
+  width:100%;height:200px;
+  background:linear-gradient(135deg,var(--navy3),var(--blue-mid));
+  border:1px solid var(--border-gold);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:.75rem;
+  margin-top:1.5rem;
+  cursor:pointer;
+  transition:all .3s;
+}
+.map-placeholder:hover{border-color:var(--gold);box-shadow:0 0 20px var(--gold-dim)}
+.map-placeholder i{font-size:2.5rem;color:var(--gold);opacity:.7}
+.map-placeholder p{font-family:var(--font-ui);font-size:.85rem;color:var(--text-muted)}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--navy2);
+  border-top:1px solid var(--border-gold);
+  padding:4rem 0 2rem;
+  position:relative;z-index:1;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand .nav-logo{margin-bottom:1rem}
+.footer-brand p{font-size:.85rem;color:var(--text-muted);line-height:1.7;max-width:280px}
+.footer-col h4{
+  font-family:var(--font-display);font-size:.7rem;font-weight:700;
+  color:var(--gold);letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:1.25rem;
+}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul li a{
+  font-size:.85rem;color:var(--text-muted);text-decoration:none;transition:color .2s;
+}
+.footer-col ul li a:hover{color:var(--gold2)}
+.footer-bottom{
+  padding-top:2rem;border-top:1px solid rgba(201,162,39,.1);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{font-size:.8rem;color:var(--text-muted)}
+.footer-bottom .heart{color:var(--gold)}
+
+/* ─── FLOATING ELEMENTS ─── */
+.whatsapp-float{
+  position:fixed;bottom:90px;right:24px;z-index:999;
+  width:56px;height:56px;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;color:#fff;text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  animation:wa-pulse 3s ease-in-out infinite;
+  transition:transform .3s;
+}
+.whatsapp-float:hover{transform:scale(1.1)}
+@keyframes wa-pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 30px rgba(37,211,102,.7),0 0 0 8px rgba(37,211,102,.1)}}
+
+.back-to-top{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--navy);font-size:1rem;text-decoration:none;
+  box-shadow:0 4px 16px var(--gold-glow);
+  opacity:0;pointer-events:none;transition:all .3s;
+}
+.back-to-top.visible{opacity:1;pointer-events:all}
+.back-to-top:hover{transform:translateY(-3px)}
+
+/* ─── POPUP ─── */
+.popup-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(2,8,24,.85);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.popup-overlay.active{opacity:1;pointer-events:all}
+.popup-box{
+  background:linear-gradient(135deg,var(--navy3),var(--blue-mid));
+  border:1px solid var(--gold);
+  border-radius:20px;
+  padding:2.5rem;
+  max-width:480px;width:calc(100% - 2rem);
+  position:relative;
+  box-shadow:0 0 80px var(--gold-glow);
+  transform:scale(.9);transition:transform .4s;
+}
+.popup-overlay.active .popup-box{transform:scale(1)}
+.popup-close{
+  position:absolute;top:1rem;right:1rem;
+  width:32px;height:32px;
+  background:rgba(201,162,39,.15);border:1px solid var(--border-gold);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);cursor:pointer;font-size:.9rem;
+  transition:all .2s;
+}
+.popup-close:hover{background:var(--gold-dim);color:var(--gold2)}
+.popup-icon{font-size:3rem;margin-bottom:.75rem}
+.popup-box h3{
+  font-family:var(--font-display);font-size:1.3rem;
+  color:var(--gold2);margin-bottom:.5rem;font-weight:700;
+}
+.popup-box p{font-size:.9rem;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.6}
+.popup-form{display:flex;flex-direction:column;gap:.75rem}
+.popup-form input{
+  padding:.85rem 1rem;
+  background:rgba(10,26,74,.5);
+  border:1px solid var(--border-gold);
+  border-radius:8px;color:var(--white);
+  font-family:var(--font-body);font-size:.9rem;outline:none;
+}
+.popup-form input::placeholder{color:rgba(122,138,176,.5)}
+.popup-form input:focus{border-color:var(--gold);box-shadow:0 0 15px var(--gold-dim)}
+.popup-skip{
+  background:none;border:none;color:var(--text-muted);
+  font-size:.8rem;cursor:pointer;margin-top:.5rem;
+  font-family:var(--font-body);text-decoration:underline;text-align:center;
+}
+.popup-skip:hover{color:var(--gold)}
+
+/* ─── ANIMATIONS ─── */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.fade-up.visible{opacity:1;transform:none}
+.fade-in{opacity:0;transition:opacity .7s ease}
+.fade-in.visible{opacity:1}
+.stagger-1{transition-delay:.1s}
+.stagger-2{transition-delay:.2s}
+.stagger-3{transition-delay:.3s}
+.stagger-4{transition-delay:.4s}
+.stagger-5{transition-delay:.5s}
+
+/* ─── DIVIDER ─── */
+.gold-divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0;opacity:.4;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .testimonials-grid{grid-template-columns:repeat(2,1fr)}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-sub,.section-subtitle{margin-left:auto;margin-right:auto}
+  .hero-btns{justify-content:center}
+  .hero-stats{justify-content:center;flex-wrap:wrap;gap:1.5rem}
+  .hero-visual{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .founder-frame{margin-bottom:2rem}
+  .contact-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item.wide{grid-column:span 1}
+  .gallery-item.tall{grid-row:span 1}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr}
+  .section-pad{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── POPUP ─── -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()"><i class="fas fa-times"></i></button>
+    <div class="popup-icon">🤖</div>
+    <h3>Book Your FREE Demo Class!</h3>
+    <p>Experience hands-on Robotics & STEM learning. Limited slots available for schools and students this month.</p>
+    <div class="popup-form">
+      <input type="text" placeholder="Your Name"/>
+      <input type="tel" placeholder="Your Phone Number"/>
+      <input type="text" placeholder="School / Institute Name"/>
+      <a href="https://wa.me/918294319595?text=Hi%20Ravi%20Kumar!%20I%20want%20to%20book%20a%20FREE%20Demo%20Class%20at%20The%20Innovation%20Center." target="_blank" class="btn btn-gold" style="justify-content:center;margin-top:.25rem">
+        <i class="fas fa-rocket"></i> Claim FREE Demo
+      </a>
+    </div>
+    <button class="popup-skip" onclick="closePopup()">No thanks, I'll explore first</button>
+  </div>
+</div>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">
+      <span>The Innovation Center</span>
+      <span>Robotics · AI · STEM</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact" class="nav-cta">Book Demo</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMobile()">Home</a>
+  <a href="#about" onclick="toggleMobile()">About</a>
+  <a href="#services" onclick="toggleMobile()">Services</a>
+  <a href="#gallery" onclick="toggleMobile()">Gallery</a>
+  <a href="#testimonials" onclick="toggleMobile()">Reviews</a>
+  <a href="#blog" onclick="toggleMobile()">Blog</a>
+  <a href="#contact" onclick="toggleMobile()" style="color:var(--gold2)">📅 Book Free Demo</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">India's #1 STEM Education Partner</div>
+        <h1 class="hero-h1">
+          Empowering the<br/>
+          <span class="line-gold">Next Generation</span>
+          Through Robotics,<br/>AI & STEM Education
+        </h1>
+        <p class="hero-sub">Hands-on learning programs for schools, students, and future innovators. Setting up state-of-the-art labs and delivering world-class tech education across India.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/918294319595?text=Hi!%20I%20want%20to%20book%20a%20free%20demo%20at%20The%20Innovation%20Center." target="_blank" class="btn btn-gold">
+            <i class="fas fa-rocket"></i> Book Free Demo
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fas fa-phone"></i> Contact Now
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">50+</div>
+            <div class="hero-stat-label">Schools Served</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">3+</div>
+            <div class="hero-stat-label">Years Experience</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">1000+</div>
+            <div class="hero-stat-label">Students Trained</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="robot-container">
+          <div class="orbit-ring"><div class="orbit-dot"></div></div>
+          <div class="orbit-ring"><div class="orbit-dot"></div></div>
+          <div class="orbit-ring"></div>
+          <div class="robot-core">
+            <div class="circuit-lines">
+              <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 40 L60 40 L60 80" stroke="#c9a227" stroke-width="1"/>
+                <path d="M140 40 L100 40 L100 80" stroke="#00d4ff" stroke-width="1"/>
+                <path d="M20 120 L60 120 L60 80" stroke="#c9a227" stroke-width="1"/>
+                <path d="M140 120 L100 120 L100 80" stroke="#00d4ff" stroke-width="1"/>
+                <circle cx="60" cy="80" r="3" fill="#c9a227"/>
+                <circle cx="100" cy="80" r="3" fill="#00d4ff"/>
+              </svg>
+            </div>
+            <span class="robot-face">🤖</span>
+          </div>
+          <div class="hex-badge">
+            <i class="fas fa-microchip badge-icon"></i>
+            <span class="badge-text">AI Learning</span>
+          </div>
+          <div class="hex-badge">
+            <i class="fas fa-cog badge-icon"></i>
+            <span class="badge-text">Robotics Lab</span>
+          </div>
+          <div class="hex-badge">
+            <i class="fas fa-code badge-icon"></i>
+            <span class="badge-text">Coding Classes</span>
+          </div>
+          <div class="hex-badge">
+            <i class="fas fa-flask badge-icon"></i>
+            <span class="badge-text">STEM Setup</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><i class="fas fa-robot"></i>Robotics Lab Setup</div>
+    <div class="marquee-item"><i class="fas fa-flask"></i>STEM Education</div>
+    <div class="marquee-item"><i class="fas fa-brain"></i>Artificial Intelligence</div>
+    <div class="marquee-item"><i class="fas fa-code"></i>Coding & Programming</div>
+    <div class="marquee-item"><i class="fas fa-microchip"></i>Arduino & IoT</div>
+    <div class="marquee-item"><i class="fas fa-cube"></i>3D Printing Training</div>
+    <div class="marquee-item"><i class="fas fa-chalkboard-teacher"></i>Teacher Training</div>
+    <div class="marquee-item"><i class="fas fa-lightbulb"></i>Innovation Workshops</div>
+    <div class="marquee-item"><i class="fas fa-school"></i>School Tech Events</div>
+    <div class="marquee-item"><i class="fas fa-robot"></i>Robotics Lab Setup</div>
+    <div class="marquee-item"><i class="fas fa-flask"></i>STEM Education</div>
+    <div class="marquee-item"><i class="fas fa-brain"></i>Artificial Intelligence</div>
+    <div class="marquee-item"><i class="fas fa-code"></i>Coding & Programming</div>
+    <div class="marquee-item"><i class="fas fa-microchip"></i>Arduino & IoT</div>
+    <div class="marquee-item"><i class="fas fa-cube"></i>3D Printing Training</div>
+    <div class="marquee-item"><i class="fas fa-chalkboard-teacher"></i>Teacher Training</div>
+    <div class="marquee-item"><i class="fas fa-lightbulb"></i>Innovation Workshops</div>
+    <div class="marquee-item"><i class="fas fa-school"></i>School Tech Events</div>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="about-grid">
+      <div class="founder-frame fade-in">
+        <div class="founder-img-wrap">
+          <div class="frame-corner tl"></div>
+          <div class="frame-corner tr"></div>
+          <div class="frame-corner bl"></div>
+          <div class="frame-corner br"></div>
+          <div class="founder-avatar"><i class="fas fa-user-tie"></i></div>
+          <div class="founder-name-card">
+            <h3>Mr. Ravi Kumar</h3>
+            <p>Founder & STEM Innovator</p>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:0 1.5rem">
+            <span style="background:var(--gold-dim);border:1px solid var(--border-gold);border-radius:6px;padding:.25rem .7rem;font-size:.7rem;color:var(--gold2);font-family:var(--font-ui)">🤖 Robotics</span>
+            <span style="background:var(--gold-dim);border:1px solid var(--border-gold);border-radius:6px;padding:.25rem .7rem;font-size:.7rem;color:var(--gold2);font-family:var(--font-ui)">🧠 AI</span>
+            <span style="background:var(--gold-dim);border:1px solid var(--border-gold);border-radius:6px;padding:.25rem .7rem;font-size:.7rem;color:var(--gold2);font-family:var(--font-ui)">🔬 STEM</span>
+          </div>
+        </div>
+        <div class="about-float-badge top-right">
+          <span>3+</span>
+          YEARS<br/>EXPERIENCE
+        </div>
+        <div class="about-float-badge bottom-left">
+          <span>1K+</span>
+          STUDENTS<br/>TRAINED
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Building India's<br/>Future Innovators</h2>
+        <p class="section-subtitle">Mr. Ravi Kumar founded The Innovation Center with a singular mission: to make world-class Robotics, AI, and STEM education accessible to every school and student in India.</p>
+        <div class="milestones">
+          <div class="milestone stagger-1 fade-up">
+            <div class="milestone-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="milestone-text">
+              <h4>3+ Years STEM Education Experience</h4>
+              <p>Training hundreds of students and teachers across CBSE, ICSE & ISC schools</p>
+            </div>
+          </div>
+          <div class="milestone stagger-2 fade-up">
+            <div class="milestone-icon"><i class="fas fa-robot"></i></div>
+            <div class="milestone-text">
+              <h4>Certified Robotics Trainer</h4>
+              <p>Expertise in Arduino, IoT, automation, and hands-on lab delivery</p>
+            </div>
+          </div>
+          <div class="milestone stagger-3 fade-up">
+            <div class="milestone-icon"><i class="fas fa-school"></i></div>
+            <div class="milestone-text">
+              <h4>School Lab Setup Expert</h4>
+              <p>Designed and installed 50+ Robotics & STEM labs across India</p>
+            </div>
+          </div>
+          <div class="milestone stagger-4 fade-up">
+            <div class="milestone-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="milestone-text">
+              <h4>Founder of The Innovation Center</h4>
+              <p>India's premium hub for future-ready STEM education and innovation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ─── SERVICES ─── -->
+<section id="services" class="section-pad">
+  <div class="container">
+    <div style="text-align:center" class="fade-up">
+      <div class="section-label" style="justify-content:center">What We Offer</div>
+      <h2 class="section-title" style="margin:0 auto">Our Premium Services</h2>
+      <p class="section-subtitle" style="margin:1.25rem auto 0">Comprehensive Robotics, AI & STEM solutions tailored for schools, students, and institutions across India.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up stagger-1">
+        <div class="service-icon"><i class="fas fa-robot"></i></div>
+        <h3>Robotics Lab Setup for Schools</h3>
+        <p>End-to-end design, installation, and commissioning of state-of-the-art robotics labs. Includes hardware, software, and curriculum.</p>
+        <span class="service-tag">Schools · Institutes</span>
+      </div>
+      <div class="service-card fade-up stagger-2">
+        <div class="service-icon"><i class="fas fa-flask"></i></div>
+        <h3>STEM Lab Installation</h3>
+        <p>Modern, fully equipped STEM labs aligned with NEP 2020. Custom setups for CBSE, ICSE, and State Board schools.</p>
+        <span class="service-tag">CBSE · ICSE · State Board</span>
+      </div>
+      <div class="service-card fade-up stagger-3">
+        <div class="service-icon"><i class="fas fa-brain"></i></div>
+        <h3>AI & Coding Classes</h3>
+        <p>Structured AI, Machine Learning, and Python coding programs for students from Grade 3 to Grade 12.</p>
+        <span class="service-tag">Grades 3–12</span>
+      </div>
+      <div class="service-card fade-up stagger-4">
+        <div class="service-icon"><i class="fas fa-microchip"></i></div>
+        <h3>Arduino / IoT Projects</h3>
+        <p>Hands-on project-based learning with Arduino, Raspberry Pi, and IoT sensors. Real-world problem solving.</p>
+        <span class="service-tag">Hands-on Projects</span>
+      </div>
+      <div class="service-card fade-up stagger-1">
+        <div class="service-icon"><i class="fas fa-cube"></i></div>
+        <h3>3D Printing Training</h3>
+        <p>Design thinking, CAD software, and 3D printing workshops. From concept to physical prototype.</p>
+        <span class="service-tag">Design · Prototype</span>
+      </div>
+      <div class="service-card fade-up stagger-2">
+        <div class="service-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <h3>Teacher Training Programs</h3>
+        <p>Upskill educators with certified STEM & Robotics teacher training. Hands-on and certification-based.</p>
+        <span class="service-tag">Certified Programs</span>
+      </div>
+      <div class="service-card fade-up stagger-3">
+        <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
+        <h3>Innovation Workshops</h3>
+        <p>Design Thinking, Hackathons, and STEM Olympiad preparation. Ignite creativity and problem-solving.</p>
+        <span class="service-tag">Hackathons · Olympiads</span>
+      </div>
+      <div class="service-card fade-up stagger-4">
+        <div class="service-icon"><i class="fas fa-calendar-star"></i></div>
+        <h3>School Annual Tech Events</h3>
+        <p>Plan and execute spectacular STEM fests, robotics competitions, and science exhibitions for your school.</p>
+        <span class="service-tag">Events · Competitions</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem" class="fade-up">
+      <a href="https://wa.me/918294319595?text=Hi!%20I%20want%20to%20know%20more%20about%20your%20services." target="_blank" class="btn btn-gold">
+        <i class="fab fa-whatsapp"></i> Get Custom Quote
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ─── WHY US ─── -->
+<section id="why-us" class="section-pad">
+  <div class="container">
+    <div style="text-align:center" class="fade-up">
+      <div class="section-label" style="justify-content:center">Our Advantage</div>
+      <h2 class="section-title" style="margin:0 auto">Why Choose<br/>The Innovation Center?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up stagger-1">
+        <i class="fas fa-medal why-icon"></i>
+        <h3>Industry Expertise</h3>
+        <p>3+ years of deep hands-on experience in Robotics, STEM, and AI education with proven results across India.</p>
+      </div>
+      <div class="why-card fade-up stagger-2">
+        <i class="fas fa-satellite why-icon"></i>
+        <h3>Future-Ready Curriculum</h3>
+        <p>NEP 2020-aligned programs that prepare students for 21st-century careers in technology and innovation.</p>
+      </div>
+      <div class="why-card fade-up stagger-3">
+        <i class="fas fa-hands-helping why-icon"></i>
+        <h3>Hands-on Practical Learning</h3>
+        <p>100% project-based approach. Students build, code, and innovate — not just read and memorize.</p>
+      </div>
+      <div class="why-card fade-up stagger-1">
+        <i class="fas fa-tag why-icon"></i>
+        <h3>Affordable School Models</h3>
+        <p>Flexible and budget-friendly packages designed for government, semi-government, and private schools alike.</p>
+      </div>
+      <div class="why-card fade-up stagger-2">
+        <i class="fas fa-sliders-h why-icon"></i>
+        <h3>Customized Solutions</h3>
+        <p>Every school is unique. We design tailored programs, lab setups, and curriculum to match your specific needs.</p>
+      </div>
+      <div class="why-card fade-up stagger-3">
+        <i class="fas fa-headset why-icon"></i>
+        <h3>Full Support & Training</h3>
+        <p>From installation to ongoing teacher training and student support — we're with you every step of the way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery" class="section-pad">
+  <div class="container">
+    <div style="text-align:center" class="fade-up">
+      <div class="section-label" style="justify-content:center">Our Work</div>
+      <h2 class="section-title" style="margin:0 auto">Labs, Projects & Workshops</h2>
+      <p class="section-subtitle" style="margin:1.25rem auto 0">A glimpse into the innovative environments we create for students and schools.</p>
+    </div>
+    <div class="gallery-grid" style="margin-top:3rem">
+      <div class="gallery-item tall fade-in stagger-1">
+        <div class="gallery-thumb" style="min-height:420px">
+          <i class="fas fa-robot"></i>
+          <span>Robotics Lab Setup</span>
+        </div>
+        <div class="gallery-overlay"><p>State-of-the-art Robotics Lab</p></div>
+      </div>
+      <div class="gallery-item fade-in stagger-2">
+        <div class="gallery-thumb">
+          <i class="fas fa-code"></i><span>Coding Workshop</span>
+        </div>
+        <div class="gallery-overlay"><p>Python & AI Coding Session</p></div>
+      </div>
+      <div class="gallery-item fade-in stagger-3">
+        <div class="gallery-thumb">
+          <i class="fas fa-microchip"></i><span>Arduino Project</span>
+        </div>
+        <div class="gallery-overlay"><p>IoT & Arduino Projects</p></div>
+      </div>
+      <div class="gallery-item wide fade-in stagger-4">
+        <div class="gallery-thumb" style="min-height:220px">
+          <i class="fas fa-trophy"></i><span>Annual STEM Fest / Tech Event</span>
+        </div>
+        <div class="gallery-overlay"><p>School Annual STEM Event</p></div>
+      </div>
+      <div class="gallery-item fade-in stagger-1">
+        <div class="gallery-thumb">
+          <i class="fas fa-cube"></i><span>3D Printing Lab</span>
+        </div>
+        <div class="gallery-overlay"><p>3D Printing Workshop</p></div>
+      </div>
+      <div class="gallery-item fade-in stagger-2">
+        <div class="gallery-thumb">
+          <i class="fas fa-chalkboard-teacher"></i><span>Teacher Training</span>
+        </div>
+        <div class="gallery-overlay"><p>Certified Teacher Training</p></div>
+      </div>
+      <div class="gallery-item fade-in stagger-3">
+        <div class="gallery-thumb">
+          <i class="fas fa-flask"></i><span>STEM Lab</span>
+        </div>
+        <div class="gallery-overlay"><p>STEM Lab Installation</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div style="text-align:center" class="fade-up">
+      <div class="section-label" style="justify-content:center">What They Say</div>
+      <h2 class="section-title" style="margin:0 auto">Trusted by Schools,<br/>Parents & Students</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card fade-up stagger-1">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The Innovation Center transformed our school's STEM infrastructure. Ravi Kumar's team set up our robotics lab in just 3 days and provided excellent teacher training. Our students are now winning national-level competitions!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SK</div>
+          <div class="testi-info">
+            <h4>Dr. Sunita Kapoor</h4>
+            <p>Principal, Delhi Public School</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up stagger-2">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">My daughter was struggling with science, but after joining the AI & Coding classes at The Innovation Center, she's completely transformed. She built her own chatbot at age 12! Ravi sir is an exceptional teacher.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RP</div>
+          <div class="testi-info">
+            <h4>Ramesh Patel</h4>
+            <p>Parent, Patna</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up stagger-3">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I attended the Robotics workshop and it completely changed my perspective on technology. The hands-on Arduino projects were amazing. I got selected for the National Robotics Olympiad after this training!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AS</div>
+          <div class="testi-info">
+            <h4>Aarav Sharma</h4>
+            <p>Student, Class 10</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up stagger-1">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">We partnered with The Innovation Center for our annual tech fest. The event was spectacular — drone racing, robot battles, coding hackathon. Every student and parent was thoroughly impressed!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MM</div>
+          <div class="testi-info">
+            <h4>Mrs. Meena Mishra</h4>
+            <p>Vice Principal, Ryan International</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up stagger-2">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The teacher training program by Ravi Kumar was outstanding. Our teachers are now confident in delivering STEM lessons independently. The curriculum provided is well-structured and engaging for all grades.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">VK</div>
+          <div class="testi-info">
+            <h4>Vijay Kumar</h4>
+            <p>School Director, Bihar</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up stagger-3">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Best investment I made for my child's future. The 3D printing and IoT workshops at The Innovation Center are next level. My son is now dreaming of becoming an engineer, and I have full confidence he will!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PG</div>
+          <div class="testi-info">
+            <h4>Priya Gupta</h4>
+            <p>Parent, Ranchi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ─── BLOG ─── -->
+<section id="blog" class="section-pad">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:3rem" class="fade-up">
+      <div>
+        <div class="section-label">Latest Insights</div>
+        <h2 class="section-title" style="margin:0">STEM News & Blog</h2>
+      </div>
+      <a href="#blog" class="btn btn-outline" style="padding:.65rem 1.5rem">View All Posts</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card fade-up stagger-1">
+        <div class="blog-thumb">🤖</div>
+        <div class="blog-body">
+          <span class="blog-tag">Robotics</span>
+          <h3>How Robotics Labs Are Transforming Education in India's Schools</h3>
+          <p>Discover how hands-on robotics programs are boosting student engagement and career readiness across CBSE and ICSE schools.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-calendar"></i> Apr 15, 2025</span>
+            <span><i class="fas fa-clock"></i> 5 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card fade-up stagger-2">
+        <div class="blog-thumb">🧠</div>
+        <div class="blog-body">
+          <span class="blog-tag">Artificial Intelligence</span>
+          <h3>Why AI Education Should Begin in Primary School — The Case for Early Learning</h3>
+          <p>Introducing AI concepts at an early age builds critical thinking, logical reasoning, and prepares students for future-proof careers.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-calendar"></i> Mar 28, 2025</span>
+            <span><i class="fas fa-clock"></i> 4 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card fade-up stagger-3">
+        <div class="blog-thumb">📐</div>
+        <div class="blog-body">
+          <span class="blog-tag">NEP 2020</span>
+          <h3>NEP 2020 & STEM: What Every School Principal Needs to Know</h3>
+          <p>A complete guide to NEP 2020's focus on STEM, vocational training, and how schools can implement it effectively with the right partner.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-calendar"></i> Mar 10, 2025</span>
+            <span><i class="fas fa-clock"></i> 6 min read</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem" class="fade-up">
+      <div class="section-label" style="justify-content:center">Get In Touch</div>
+      <h2 class="section-title" style="margin:0 auto">Let's Build the Future<br/>Together</h2>
+      <p class="section-subtitle" style="margin:1.25rem auto 0">Ready to transform your school? Book a free demo or reach out for a custom proposal. We'll get back within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-item-text">
+            <h4>Email Us</h4>
+            <a href="mailto:teachravi99@gmail.com">teachravi99@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-item-text">
+            <h4>Call Us</h4>
+            <a href="tel:+918294319595">+91 82943 19595</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-item-text">
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/918294319595" target="_blank">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-globe"></i></div>
+          <div class="contact-item-text">
+            <h4>Website</h4>
+            <a href="https://theinnovationcenter.in" target="_blank">theinnovationcenter.in</a>
+          </div>
+        </div>
+        <div class="contact-item" style="flex-direction:column;align-items:flex-start">
+          <div style="display:flex;align-items:center;gap:1rem;width:100%">
+            <div class="contact-item-icon"><i class="fas fa-share-alt"></i></div>
+            <div class="contact-item-text"><h4>Follow Us</h4></div>
+          </div>
+          <div class="social-links" style="margin-top:.75rem;padding-left:3.5rem">
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="map-placeholder" onclick="window.open('https://maps.google.com?q=The+Innovation+Center+India','_blank')">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Click to View on Google Maps</p>
+        </div>
+        <a href="https://wa.me/918294319595?text=Hi%20Ravi%20Kumar!%20I%20want%20to%20book%20a%20FREE%20Demo%20Class%20at%20The%20Innovation%20Center." target="_blank" class="btn btn-gold" style="width:100%;justify-content:center">
+          <i class="fab fa-whatsapp"></i> WhatsApp for Instant Reply
+        </a>
+      </div>
+      <div class="contact-form fade-up stagger-2">
+        <h3>📋 Book Free Demo / Send Enquiry</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" placeholder="Enter your name"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>School / Institute Name</label>
+          <input type="text" placeholder="Enter school or institute name"/>
+        </div>
+        <div class="form-group">
+          <label>I'm Interested In</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Robotics Lab Setup</option>
+            <option>STEM Lab Installation</option>
+            <option>AI & Coding Classes</option>
+            <option>Arduino / IoT Projects</option>
+            <option>3D Printing Training</option>
+            <option>Teacher Training</option>
+            <option>Innovation Workshop</option>
+            <option>Annual Tech Event</option>
+            <option>Other / General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your requirements, number of students, preferred dates, etc."></textarea>
+        </div>
+        <button class="btn btn-gold form-submit" onclick="submitForm()">
+          <i class="fas fa-paper-plane"></i> Send Enquiry
+        </button>
+        <p style="font-size:.75rem;color:var(--text-muted);margin-top:.75rem;text-align:center">
+          <i class="fas fa-shield-alt" style="color:var(--gold)"></i> We'll respond within 24 hours. Your data is safe with us.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo" style="margin-bottom:1.25rem;display:inline-flex">
+          <div class="nav-logo-icon">⚡</div>
+          <div class="nav-logo-text">
+            <span>The Innovation Center</span>
+            <span>Building Future Innovators</span>
+          </div>
+        </a>
+        <p>India's premium Robotics, AI, and STEM education partner for schools, students, and institutions. We build the next generation of innovators.</p>
+        <div class="social-links" style="margin-top:1.25rem">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Robotics Lab Setup</a></li>
+          <li><a href="#services">STEM Lab Installation</a></li>
+          <li><a href="#services">AI & Coding Classes</a></li>
+          <li><a href="#services">Arduino / IoT Projects</a></li>
+          <li><a href="#services">3D Printing Training</a></li>
+          <li><a href="#services">Teacher Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Ravi Kumar</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#blog">STEM Blog</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:teachravi99@gmail.com">teachravi99@gmail.com</a></li>
+          <li><a href="tel:+918294319595">+91 82943 19595</a></li>
+          <li><a href="https://theinnovationcenter.in">theinnovationcenter.in</a></li>
+          <li><a href="https://wa.me/918294319595" target="_blank">WhatsApp Us</a></li>
+        </ul>
+        <a href="https://wa.me/918294319595?text=Hi!%20I%20want%20to%20book%20a%20demo." target="_blank" class="btn btn-gold" style="margin-top:1.25rem;padding:.65rem 1.2rem;font-size:.8rem">
+          <i class="fas fa-rocket"></i> Book Free Demo
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 The Innovation Center · All rights reserved · theinnovationcenter.in</p>
+      <p>Made with <span class="heart">♥</span> by Mr. Ravi Kumar | <a href="mailto:teachravi99@gmail.com" style="color:var(--gold);text-decoration:none">teachravi99@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── FLOATING ELEMENTS ─── -->
+<a href="https://wa.me/918294319595?text=Hi%20Ravi%20Kumar!%20I%27m%20interested%20in%20your%20Robotics%20%26%20STEM%20services." target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<a href="#home" class="back-to-top" id="backToTop" title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
+<script>
+// ─── NAVBAR SCROLL ───
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+// ─── MOBILE MENU ───
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── POPUP ───
+setTimeout(() => {
+  document.getElementById('popup').classList.add('active');
+}, 4000);
+function closePopup() {
+  document.getElementById('popup').classList.remove('active');
+}
+document.getElementById('popup').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+
+// ─── SCROLL ANIMATIONS ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up, .fade-in').forEach(el => observer.observe(el));
+
+// ─── FORM SUBMIT ───
+function submitForm() {
+  const inputs = document.querySelectorAll('.contact-form input, .contact-form select');
+  const name = inputs[0].value.trim();
+  const phone = inputs[1].value.trim();
+  if (!name || !phone) {
+    alert('Please enter your name and phone number to continue.');
+    return;
+  }
+  const service = inputs[3]?.value || 'General Enquiry';
+  const msg = encodeURIComponent(`Hi Ravi Kumar! 🙏\nI am *${name}*\nPhone: ${phone}\nInterested in: *${service}*\nPlease contact me regarding your services.`);
+  window.open(`https://wa.me/918294319595?text=${msg}`, '_blank');
+}
+
+// ─── NAV ACTIVE ON SCROLL ───
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+
+// ─── COUNTER ANIMATION ───
+function animateCounter(el, target, suffix = '') {
+  let start = 0;
+  const duration = 2000;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const nums = entry.target.querySelectorAll('.hero-stat-num');
+      nums[0] && animateCounter(nums[0], 50, '+');
+      nums[1] && animateCounter(nums[1], 3, '+');
+      nums[2] && animateCounter(nums[2], 1000, '+');
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+const statsEl = document.querySelector('.hero-stats');
+if (statsEl) counterObserver.observe(statsEl);
+</script>
+</body>
+</html>
